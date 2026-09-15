@@ -25,7 +25,7 @@
       what:
         "Low-latency API serving live F1 race data — lap times, gaps, tire strategy, standings — from ingestion through websocket delivery, with a cache layer for replay queries. Built in TypeScript.",
       why:
-        "Wanted to build a real-time data system end-to-end. F1 was the excuse — but the architecture is essentially the same as a market data feed, which is why it doubles as a reference for trading-adjacent work.",
+        "I wanted to build a real-time data system end-to-end around a sport I enjoy. The project explores data ingestion, caching, and live updates — useful building blocks for dashboards and other applications that need fresh data.",
       preview: {
         type: "image",
         src: "./images/generated-1774894357879.png",
