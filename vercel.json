@@ -1,8 +1,8 @@
 {
   "redirects": [
-    { "source": "/services", "destination": "/work.html", "permanent": true },
-    { "source": "/services.html", "destination": "/work.html", "permanent": true },
-    { "source": "/audit", "destination": "/contact.html", "permanent": true },
-    { "source": "/audit.html", "destination": "/contact.html", "permanent": true }
+    { "source": "/services", "destination": "/work.html", "statusCode": 301 },
+    { "source": "/services.html", "destination": "/work.html", "statusCode": 301 },
+    { "source": "/audit", "destination": "/contact.html", "statusCode": 301 },
+    { "source": "/audit.html", "destination": "/contact.html", "statusCode": 301 }
   ]
 }
