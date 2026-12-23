@@ -46,7 +46,8 @@
       name: String(formData.get("name") || "").trim(),
       email: String(formData.get("email") || "").trim(),
       subject: String(formData.get("subject") || "").trim(),
-      message: String(formData.get("message") || "").trim()
+      message: String(formData.get("message") || "").trim(),
+      category: String(formData.get("category") || "").trim()
     };
 
     if (!payload.name || !payload.email || !payload.subject || !payload.message) {

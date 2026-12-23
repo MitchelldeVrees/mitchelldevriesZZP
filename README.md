@@ -3,9 +3,13 @@
 Portfolio website based on `design.pen`.
 
 ## Pages
-- `index.html` (Work)
-- `services.html` (Services)
+- `index.html` (Home)
+- `work.html` (Work)
+- `burn-severity.html` (Burn Severity Agent Skill case study)
+- `research.html` (Research)
+- `about.html` (About)
 - `contact.html` (Contact)
+- `services.html`, `audit.html` — retired, redirect to `work.html` / `contact.html`
 
 ## Contact form features
 - Sends form submissions by email to `mitchelldevries2001@gmail.com`
@@ -36,7 +40,7 @@ npm start
 
 5. Open:
 - `http://localhost:8080/index.html`
-- `http://localhost:8080/services.html`
+- `http://localhost:8080/work.html`
 - `http://localhost:8080/contact.html`
 
 ## Notes

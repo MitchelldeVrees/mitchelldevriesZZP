@@ -3,62 +3,67 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Mitchell de Vries | Contact</title>
-    <meta name="description" content="Get in touch with Mitchell de Vries about freelance software projects, consulting, or part-time opportunities. Based in Alkmaar, Netherlands, and open to remote work." />
+    <title>Contact | Mitchell de Vries</title>
+    <meta name="description" content="Get in touch with Mitchell de Vries about open-source Earth observation, AI-agent tooling, data-heavy products, or research collaboration. Based in Alkmaar, Netherlands." />
+    <link rel="canonical" href="https://mitchelldevries.dev/contact.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Contact | Mitchell de Vries" />
+    <meta property="og:description" content="Get in touch with Mitchell de Vries about open-source Earth observation, AI-agent tooling, data-heavy products, or research collaboration." />
+    <meta property="og:url" content="https://mitchelldevries.dev/contact.html" />
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
     <div class="page">
       <header class="container site-nav">
-        <a class="brand" href="./index.html" aria-label="Home">
-          <span class="brand-mark">+</span>
-          <span class="brand-text">Mitchell de Vries</span>
-        </a>
+        <a class="brand" href="./index.html" aria-label="Home">Mitchell de Vries</a>
         <nav class="nav-links" aria-label="Main navigation">
-          <a class="nav-link" href="./index.html">Work</a>
-          <a class="nav-link" href="./services.html">Services</a>
-          <a class="nav-link" href="./audit.html">AI Audit</a>
+          <a class="nav-link" href="./work.html">Work</a>
+          <a class="nav-link" href="./research.html">Research</a>
+          <a class="nav-link" href="./about.html">About</a>
           <a class="nav-link active" href="./contact.html">Contact</a>
         </nav>
       </header>
 
-      <div class="divider"></div>
+      <hr class="rule" />
 
-      <main class="contact-main">
-        <section class="contact-left">
-          <div class="mono-label">
-            <span class="plus">+</span>
-            <span>Contact</span>
-          </div>
-
-          <h1>Let's build something.</h1>
-
+      <main class="container contact-grid">
+        <section class="contact-intro">
+          <span class="label">Contact</span>
+          <h1>Let's talk.</h1>
           <p>
-            I'm Mitchell — a software engineer based in the Netherlands.
-            I'm open to freelance projects, consulting, and part-time roles across
-            industries. Tell me about your project or the support your team needs.
+            I'm interested in open-source Earth observation, AI-agent tooling and evaluation, data-heavy product collaboration, and research or writing. Tell me who you are, what you're building, and where I could help.
           </p>
+
+          <div class="collab-list">
+            <div class="collab-item"><span class="num">01</span><span><strong>Open-source / Earth observation</strong> — MCP servers, agent skills, EO tooling.</span></div>
+            <div class="collab-item"><span class="num">02</span><span><strong>AI-agent tooling or evaluation</strong> — building or testing agent skills and tool integrations.</span></div>
+            <div class="collab-item"><span class="num">03</span><span><strong>Data-heavy product collaboration</strong> — web apps that ingest, normalise and surface real data.</span></div>
+            <div class="collab-item"><span class="num">04</span><span><strong>Research or writing</strong> — applied AI research, especially in finance or fraud.</span></div>
+            <div class="collab-item"><span class="num">05</span><span><strong>Something else</strong> — tell me about it below.</span></div>
+          </div>
 
           <div class="info-stack">
             <div class="info-row">
-              <span class="label">Email</span>
-              <span class="value">mitchelldevries2001@gmail.com</span>
+              <span class="k">Email</span>
+              <span class="v">mitchelldevries2001@gmail.com</span>
             </div>
             <div class="info-row">
-              <span class="label">Location</span>
-              <span class="value">Netherlands - Alkmaar — open to remote</span>
+              <span class="k">Location</span>
+              <span class="v">Alkmaar, Netherlands — remote</span>
             </div>
             <div class="info-row">
-              <span class="label">LinkedIn</span>
-              <a class="value link" href="https://www.linkedin.com/in/mitchelldev/">linkedin.com/in/mitchelldev</a>
+              <span class="k">GitHub</span>
+              <span class="v"><a href="https://github.com/MitchelldeVrees" target="_blank" rel="noopener">github.com/MitchelldeVrees</a></span>
+            </div>
+            <div class="info-row">
+              <span class="k">LinkedIn</span>
+              <span class="v"><a href="https://www.linkedin.com/in/mitchelldev/" target="_blank" rel="noopener">linkedin.com/in/mitchelldev</a></span>
             </div>
           </div>
         </section>
 
-        <section class="contact-form-wrap">
+        <section>
           <form class="contact-form" id="contact-form" action="#" method="post" novalidate>
-            <h2>Send a message</h2>
-
             <div class="form-row">
               <div class="field">
                 <label for="name">Name</label>
@@ -71,33 +76,49 @@
             </div>
 
             <div class="field">
+              <label for="category">What are you working on?</label>
+              <select class="select" id="category" name="category">
+                <option value="">Select a category (optional)</option>
+                <option value="Open-source / Earth observation">Open-source / Earth observation</option>
+                <option value="AI-agent tooling or evaluation">AI-agent tooling or evaluation</option>
+                <option value="Data-heavy product collaboration">Data-heavy product collaboration</option>
+                <option value="Research or writing">Research or writing</option>
+                <option value="Something else">Something else</option>
+              </select>
+            </div>
+
+            <div class="field">
               <label for="subject">Subject</label>
-              <input class="input" type="text" id="subject" name="subject" placeholder="Project, role, or collaboration" />
+              <input class="input" type="text" id="subject" name="subject" placeholder="What is this about?" />
             </div>
 
             <div class="field">
               <label for="message">Message</label>
-              <textarea class="textarea" id="message" name="message" placeholder="Tell me about your project or role, the help you need, and your timeline..."></textarea>
+              <textarea class="textarea" id="message" name="message" placeholder="Who you are, what you're building, and where I could help..."></textarea>
             </div>
 
             <div id="form-status" class="form-status" role="status" aria-live="polite"></div>
 
             <div class="form-footer">
               <span class="form-note">Usually responds within 24 hours</span>
-              <button class="btn btn-primary" type="submit">Send message</button>
+              <button class="btn" type="submit">Send message</button>
             </div>
           </form>
         </section>
       </main>
 
-      <div class="divider"></div>
+      <hr class="rule" />
 
       <footer class="container footer">
-        <div class="brand">
-          <span class="brand-mark" style="font-size:16px">+</span>
-          <span style="font-size:14px;font-weight:500">Mitchell de Vries</span>
+        <div class="footer-left">
+          <span class="brand">Mitchell de Vries</span>
+          <span>· Alkmaar, Netherlands</span>
         </div>
-        <span class="footer-note">© 2026 · Based in the Netherlands</span>
+        <div class="footer-links">
+          <a href="https://github.com/MitchelldeVrees" target="_blank" rel="noopener">GitHub</a>
+          <a href="./contact.html">Contact</a>
+          <span>Updated December 2026</span>
+        </div>
       </footer>
     </div>
     <script src="./contact.js"></script>

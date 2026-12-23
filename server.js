@@ -62,6 +62,7 @@ app.post("/api/contact", async function (req, res) {
     const email = String(req.body.email || "").trim();
     const subject = String(req.body.subject || "").trim();
     const message = String(req.body.message || "").trim();
+    const category = String(req.body.category || "").trim();
 
     if (!name || !email || !subject || !message) {
       return res.status(400).json({ message: "All fields are required." });
@@ -71,7 +72,7 @@ app.post("/api/contact", async function (req, res) {
       return res.status(400).json({ message: "Please enter a valid email address." });
     }
 
-    if (name.length > 120 || email.length > 254 || subject.length > 160 || message.length > 5000) {
+    if (name.length > 120 || email.length > 254 || subject.length > 160 || message.length > 5000 || category.length > 120) {
       return res.status(400).json({ message: "One or more fields exceed allowed length." });
     }
 
@@ -79,6 +80,7 @@ app.post("/api/contact", async function (req, res) {
     const escapedEmail = escapeHtml(email);
     const escapedSubject = escapeHtml(subject);
     const escapedMessage = escapeHtml(message);
+    const escapedCategory = escapeHtml(category);
 
     const mailer = getTransporter();
     await mailer.sendMail({
@@ -90,6 +92,7 @@ app.post("/api/contact", async function (req, res) {
         "New contact form message\n\n" +
         "Name: " + name + "\n" +
         "Email: " + email + "\n" +
+        (category ? "Category: " + category + "\n" : "") +
         "Subject: " + subject + "\n\n" +
         "Message:\n" +
         message,
@@ -97,6 +100,7 @@ app.post("/api/contact", async function (req, res) {
         "<h2>New contact form message</h2>" +
         "<p><strong>Name:</strong> " + escapedName + "</p>" +
         "<p><strong>Email:</strong> " + escapedEmail + "</p>" +
+        (category ? "<p><strong>Category:</strong> " + escapedCategory + "</p>" : "") +
         "<p><strong>Subject:</strong> " + escapedSubject + "</p>" +
         "<p><strong>Message:</strong></p>" +
         "<pre style=\"white-space:pre-wrap;font-family:Inter,Arial,sans-serif\">" +
@@ -114,6 +118,14 @@ app.post("/api/contact", async function (req, res) {
         : error.message || "Could not process your request.";
     return res.status(status).json({ message: message });
   }
+});
+
+app.get(["/services", "/services.html"], function (req, res) {
+  res.redirect(301, "/work.html");
+});
+
+app.get(["/audit", "/audit.html"], function (req, res) {
+  res.redirect(301, "/contact.html");
 });
 
 app.use(express.static(path.join(__dirname), { extensions: ["html"] }));

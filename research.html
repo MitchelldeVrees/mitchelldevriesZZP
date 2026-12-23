@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Research | Mitchell de Vries</title>
+    <meta name="description" content="Research and writing by Mitchell de Vries: AI adoption in wholesale brokerage and reducing alert fatigue in credit-card fraud detection." />
+    <link rel="canonical" href="https://mitchelldevries.dev/research.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Research | Mitchell de Vries" />
+    <meta property="og:description" content="Research and writing by Mitchell de Vries: AI adoption in wholesale brokerage and reducing alert fatigue in credit-card fraud detection." />
+    <meta property="og:url" content="https://mitchelldevries.dev/research.html" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="container site-nav">
+        <a class="brand" href="./index.html" aria-label="Home">Mitchell de Vries</a>
+        <nav class="nav-links" aria-label="Main navigation">
+          <a class="nav-link" href="./work.html">Work</a>
+          <a class="nav-link active" href="./research.html">Research</a>
+          <a class="nav-link" href="./about.html">About</a>
+          <a class="nav-link" href="./contact.html">Contact</a>
+        </nav>
+      </header>
+
+      <hr class="rule" />
+
+      <main>
+        <section class="container hero" style="padding-bottom: 40px;">
+          <span class="label">Research</span>
+          <h1>Research &amp; writing</h1>
+          <div class="hero-body" style="align-items: flex-start;">
+            <p>Two papers, written outside client work. Each entry below covers the question, the method and the key finding, so you don't need to open the PDF to know what's in it.</p>
+          </div>
+        </section>
+
+        <hr class="rule" />
+
+        <section class="container section research-entries" aria-label="Research entries">
+          <article class="research-entry" id="brokerage-ai">
+            <span class="meta">2026 · Survey paper</span>
+            <h3>AI in Wholesale Brokerage: Adoption, Risk, and Regulatory Fit</h3>
+
+            <dl class="research-grid">
+              <div>
+                <dt>Question</dt>
+                <dd>Where is AI actually being used in wholesale brokerage, and are MiFID II, ESMA guidance and the EU AI Act fit for that context?</dd>
+              </div>
+              <div>
+                <dt>Method</dt>
+                <dd>A survey across two domains — the client lifecycle (onboarding, monitoring, support) and settlement operations (trade confirmation, reconciliation, risk and collateral management) — checked against the current regulatory frameworks.</dd>
+              </div>
+              <div>
+                <dt>Key finding</dt>
+                <dd>Adoption is uneven: document processing and screening are mature, while settlement AI mostly sits as a thin layer over rule-based systems that have run for decades. None of the three frameworks were calibrated for wholesale risk, leaving a gap exactly where that risk is concentrated.</dd>
+              </div>
+            </dl>
+
+            <div class="links-row">
+              <a class="text-link" href="./Brokerage_and_AI.pdf#page=1" target="_blank" rel="noopener">Read the full paper (PDF) <span class="arrow">→</span></a>
+              <a class="text-link quiet" href="./Brokerage_and_AI.pdf" download="Brokerage_and_AI.pdf">Download PDF</a>
+              <a class="text-link quiet" href="./Brokerage_and_AI_preview.pdf" target="_blank" rel="noopener">Earlier literature review (PDF)</a>
+            </div>
+          </article>
+
+          <article class="research-entry" id="alert-fatigue">
+            <span class="meta">2024 · Master's research project · Hogeschool van Amsterdam</span>
+            <h3>Reducing Alert Fatigue in Credit Card Fraud Detection Through AI Model Optimization and False-Positive Reduction</h3>
+
+            <dl class="research-grid">
+              <div>
+                <dt>Question</dt>
+                <dd>Can better feature engineering and sampling reduce false-positive fraud alerts without hurting detection performance?</dd>
+              </div>
+              <div>
+                <dt>Method</dt>
+                <dd>Started from a winning Kaggle competition submission as the baseline model, then tested sampling strategies and feature-engineering changes against it, following the CRISP-MLQ methodology.</dd>
+              </div>
+              <div>
+                <dt>Key finding</dt>
+                <dd>Feature engineering and oversampling cut the false-positive rate from 41% to 15%, without degrading detection performance — evidence that alert fatigue can be reduced at the model level, not just the alerting UI.</dd>
+              </div>
+            </dl>
+
+            <div class="links-row">
+              <a class="text-link" href="./Reducing_Alert_Fatigue_research_FINAL.pdf" target="_blank" rel="noopener">Read the full paper (PDF) <span class="arrow">→</span></a>
+              <a class="text-link quiet" href="./Reducing_Alert_Fatigue_research_FINAL.pdf" download="Reducing_Alert_Fatigue_research.pdf">Download PDF</a>
+            </div>
+          </article>
+        </section>
+      </main>
+
+      <hr class="rule" />
+
+      <footer class="container footer">
+        <div class="footer-left">
+          <span class="brand">Mitchell de Vries</span>
+          <span>· Alkmaar, Netherlands</span>
+        </div>
+        <div class="footer-links">
+          <a href="https://github.com/MitchelldeVrees" target="_blank" rel="noopener">GitHub</a>
+          <a href="./contact.html">Contact</a>
+          <span>Updated December 2026</span>
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>

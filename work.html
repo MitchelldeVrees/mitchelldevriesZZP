@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Work | Mitchell de Vries</title>
+    <meta name="description" content="Selected projects by Mitchell de Vries: an open-source Earth-observation agent skill, legal AI, portfolio analytics and other software." />
+    <link rel="canonical" href="https://mitchelldevries.dev/work.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Work | Mitchell de Vries" />
+    <meta property="og:description" content="Selected projects by Mitchell de Vries: an open-source Earth-observation agent skill, legal AI, portfolio analytics and other software." />
+    <meta property="og:url" content="https://mitchelldevries.dev/work.html" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="container site-nav">
+        <a class="brand" href="./index.html" aria-label="Home">Mitchell de Vries</a>
+        <nav class="nav-links" aria-label="Main navigation">
+          <a class="nav-link active" href="./work.html">Work</a>
+          <a class="nav-link" href="./research.html">Research</a>
+          <a class="nav-link" href="./about.html">About</a>
+          <a class="nav-link" href="./contact.html">Contact</a>
+        </nav>
+      </header>
+
+      <hr class="rule" />
+
+      <main>
+        <section class="container hero" style="padding-bottom: 40px;">
+          <span class="label">Work</span>
+          <h1>Selected work</h1>
+          <div class="hero-body" style="align-items: flex-start;">
+            <p>Projects I've built or contributed to, roughly in order of what I'm most focused on right now.</p>
+          </div>
+        </section>
+
+        <hr class="rule" />
+
+        <section class="container section" aria-label="Project entries">
+          <div class="work-entries">
+            <article class="work-entry">
+              <div class="entry-copy">
+                <span class="meta">2026 · Open-source PR · In review</span>
+                <h3>Burn Severity Agent Skill</h3>
+                <p class="summary">An agent skill that gives AI systems a reproducible way to assess wildfire burn severity from EFFIS burnt-area perimeters and Sentinel-2 imagery.</p>
+                <p class="role">Role — <strong>Contributor</strong>, EVE MCP tool registry (ESA Φ-lab)</p>
+                <ul class="proof-list">
+                  <li>Open pull request into ESA Φ-lab's EVE MCP tool registry (<code>eve-esa/mcp-tool-registry</code> #106), not yet merged or deployed.</li>
+                  <li>Fixed, reproducible output: pixel-level dNBR severity classes, approximate area, data-quality checks and uncertainty notes.</li>
+                  <li>Built on the registry's own <code>effis</code> MCP server — EFFIS fire perimeters and Sentinel-2 burn metrics via the Copernicus Data Space Ecosystem.</li>
+                </ul>
+                <div class="tag-line">Earth observation · Agent skill · Open source</div>
+                <a class="text-link go" href="./burn-severity.html">Read the case study <span class="arrow">→</span></a>
+              </div>
+              <div class="entry-visual">
+                <div class="entry-cover">
+                  <div>
+                    <div class="cover-kicker">Agent skill · dNBR / Sentinel-2</div>
+                  </div>
+                  <div>
+                    <div class="cover-title">Burn severity</div>
+                    <div class="cover-byline">EVE MCP tool registry · skills/burn-severity</div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="work-entry">
+              <div class="entry-copy">
+                <span class="meta">Live · Legal AI</span>
+                <h3>Zaakwijzer</h3>
+                <p class="summary">LLM-powered contract review and clause extraction for legal teams, grounded in a verified clause library.</p>
+                <p class="role">Role — <strong>Sole developer</strong></p>
+                <ul class="proof-list">
+                  <li>Ingests contracts and extracts key clauses — term, liability, termination, IP — flagging non-standard language.</li>
+                  <li>Retrieval-grounded extraction over a clause library, built to reduce hallucinated or unverifiable output.</li>
+                  <li>In production at <a class="text-link quiet" style="font-size:14.5px" href="https://www.zaakwijzer.nl/" target="_blank" rel="noopener">zaakwijzer.nl</a>.</li>
+                </ul>
+                <div class="tag-line">LLM / RAG · Legal tech · Production</div>
+                <a class="text-link go" href="https://www.zaakwijzer.nl/" target="_blank" rel="noopener">Open zaakwijzer.nl <span class="arrow">→</span></a>
+              </div>
+              <div class="entry-visual">
+                <div class="entry-thumb">
+                  <img src="./images/zaakwijzer.png" alt="Zaakwijzer contract review interface" loading="lazy" />
+                </div>
+              </div>
+            </article>
+
+            <article class="work-entry">
+              <div class="entry-copy">
+                <span class="meta">Live · Fintech</span>
+                <h3>Portify</h3>
+                <p class="summary">Portfolio tracker for investors that aggregates positions across brokers and tracks performance against benchmarks.</p>
+                <p class="role">Role — <strong>Sole developer</strong></p>
+                <ul class="proof-list">
+                  <li>Aggregates positions across multiple brokers into one view.</li>
+                  <li>Surfaces cost basis, dividends and currency impact alongside performance.</li>
+                  <li>Built from working at a broker and noticing the gap between professional tooling and what retail investors see.</li>
+                </ul>
+                <div class="tag-line">Finance · Data aggregation · Production</div>
+                <a class="text-link go" href="https://portify.finance/" target="_blank" rel="noopener">Open portify.finance <span class="arrow">→</span></a>
+              </div>
+              <div class="entry-visual">
+                <div class="entry-thumb">
+                  <img src="./images/portify.png" alt="Portify portfolio tracking interface" loading="lazy" />
+                </div>
+              </div>
+            </article>
+
+            <article class="work-entry">
+              <div class="entry-copy">
+                <span class="meta">2026 · Research paper</span>
+                <h3>Brokerage &amp; AI research</h3>
+                <p class="summary">A survey of where AI is actually used in wholesale brokerage, and whether MiFID II, ESMA guidance and the EU AI Act are fit for that context.</p>
+                <p class="role">Role — <strong>Author</strong></p>
+                <ul class="proof-list">
+                  <li>Covers the client lifecycle (onboarding, monitoring, support) and settlement operations (confirmation, reconciliation, risk and collateral).</li>
+                  <li>Finds adoption is uneven: document processing and screening are mature; settlement AI mostly sits as a thin layer over decades-old rule-based systems.</li>
+                  <li>Concludes none of the three frameworks were calibrated for wholesale risk.</li>
+                </ul>
+                <div class="tag-line">Applied research · Regulation · PDF</div>
+                <a class="text-link go" href="./research.html#brokerage-ai">Read the research entry <span class="arrow">→</span></a>
+              </div>
+              <div class="entry-visual">
+                <div class="entry-cover">
+                  <div class="cover-kicker">Survey · August 2026</div>
+                  <div>
+                    <div class="cover-title">AI in Wholesale Brokerage: Adoption, Risk, and Regulatory Fit</div>
+                    <div class="cover-byline">Mitchell de Vries</div>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <hr class="rule" />
+
+        <section class="container section" aria-labelledby="other-projects">
+          <div class="section-head">
+            <span class="label">Also</span>
+            <h2 id="other-projects">Other projects</h2>
+            <p class="lede">Smaller side projects, still live.</p>
+          </div>
+
+          <div class="subtle-list">
+            <a class="subtle-row" href="https://www.luisterslim.nl/" target="_blank" rel="noopener">
+              <span>
+                <span class="title-line">
+                  <h4>Luisterslim</h4>
+                  <span class="meta">AI / Education</span>
+                </span>
+                <p>Generates Dutch reading-comprehension passages and adapts difficulty, running on a local model so company data never leaves the server.</p>
+              </span>
+              <span class="go">luisterslim.nl <span class="arrow">→</span></span>
+            </a>
+
+            <a class="subtle-row" href="https://renteoverzicht.com/" target="_blank" rel="noopener">
+              <span>
+                <span class="title-line">
+                  <h4>renteoverzicht</h4>
+                  <span class="meta">Fintech / Node.js</span>
+                </span>
+                <p>Tracks savings and deposit rates across Dutch and EU banks and alerts when a better offer appears.</p>
+              </span>
+              <span class="go">renteoverzicht.com <span class="arrow">→</span></span>
+            </a>
+
+            <a class="subtle-row" href="https://github.com/MitchelldeVrees/f1Api" target="_blank" rel="noopener">
+              <span>
+                <span class="title-line">
+                  <h4>F1 Live API</h4>
+                  <span class="meta">API / Real-time data</span>
+                </span>
+                <p>Low-latency API serving live Formula 1 lap times, gaps and standings over a cache layer built for replay queries.</p>
+              </span>
+              <span class="go">GitHub <span class="arrow">→</span></span>
+            </a>
+          </div>
+        </section>
+      </main>
+
+      <hr class="rule" />
+
+      <footer class="container footer">
+        <div class="footer-left">
+          <span class="brand">Mitchell de Vries</span>
+          <span>· Alkmaar, Netherlands</span>
+        </div>
+        <div class="footer-links">
+          <a href="https://github.com/MitchelldeVrees" target="_blank" rel="noopener">GitHub</a>
+          <a href="./contact.html">Contact</a>
+          <span>Updated December 2026</span>
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>

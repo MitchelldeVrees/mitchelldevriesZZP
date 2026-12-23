@@ -58,6 +58,7 @@ module.exports = async function handler(req, res) {
     const email = String(body.email || "").trim();
     const subject = String(body.subject || "").trim();
     const message = String(body.message || "").trim();
+    const category = String(body.category || "").trim();
 
     if (!name || !email || !subject || !message) {
       return res.status(400).json({ message: "All fields are required." });
@@ -67,7 +68,7 @@ module.exports = async function handler(req, res) {
       return res.status(400).json({ message: "Please enter a valid email address." });
     }
 
-    if (name.length > 120 || email.length > 254 || subject.length > 160 || message.length > 5000) {
+    if (name.length > 120 || email.length > 254 || subject.length > 160 || message.length > 5000 || category.length > 120) {
       return res.status(400).json({ message: "One or more fields exceed allowed length." });
     }
 
@@ -75,6 +76,7 @@ module.exports = async function handler(req, res) {
     const escapedEmail = escapeHtml(email);
     const escapedSubject = escapeHtml(subject);
     const escapedMessage = escapeHtml(message);
+    const escapedCategory = escapeHtml(category);
 
     const mailer = getTransporter();
     await mailer.sendMail({
@@ -86,6 +88,7 @@ module.exports = async function handler(req, res) {
         "New contact form message\n\n" +
         "Name: " + name + "\n" +
         "Email: " + email + "\n" +
+        (category ? "Category: " + category + "\n" : "") +
         "Subject: " + subject + "\n\n" +
         "Message:\n" +
         message,
@@ -93,6 +96,7 @@ module.exports = async function handler(req, res) {
         "<h2>New contact form message</h2>" +
         "<p><strong>Name:</strong> " + escapedName + "</p>" +
         "<p><strong>Email:</strong> " + escapedEmail + "</p>" +
+        (category ? "<p><strong>Category:</strong> " + escapedCategory + "</p>" : "") +
         "<p><strong>Subject:</strong> " + escapedSubject + "</p>" +
         "<p><strong>Message:</strong></p>" +
         "<pre style=\"white-space:pre-wrap;font-family:Inter,Arial,sans-serif\">" +

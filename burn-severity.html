@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Burn Severity Agent Skill | Mitchell de Vries</title>
+    <meta name="description" content="A case study of an agent skill that assesses wildfire burn severity from EFFIS perimeters and Sentinel-2 imagery, contributed as an open pull request to ESA Φ-lab's EVE MCP tool registry." />
+    <link rel="canonical" href="https://mitchelldevries.dev/burn-severity.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Burn Severity Agent Skill | Mitchell de Vries" />
+    <meta property="og:description" content="An agent skill that assesses wildfire burn severity from EFFIS perimeters and Sentinel-2 imagery, contributed as an open pull request to ESA Φ-lab's EVE MCP tool registry." />
+    <meta property="og:url" content="https://mitchelldevries.dev/burn-severity.html" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="container site-nav">
+        <a class="brand" href="./index.html" aria-label="Home">Mitchell de Vries</a>
+        <nav class="nav-links" aria-label="Main navigation">
+          <a class="nav-link active" href="./work.html">Work</a>
+          <a class="nav-link" href="./research.html">Research</a>
+          <a class="nav-link" href="./about.html">About</a>
+          <a class="nav-link" href="./contact.html">Contact</a>
+        </nav>
+      </header>
+
+      <hr class="rule" />
+
+      <main>
+        <section class="container case-hero">
+          <span class="label">Case study · Agent skill</span>
+          <h1>Burn Severity Agent Skill</h1>
+          <p class="dek">
+            An agent skill that gives AI systems a reproducible way to assess wildfire burn severity from EFFIS burnt-area perimeters and Sentinel-2 imagery — built for ESA Φ-lab's EVE MCP tool registry.
+          </p>
+          <div class="case-status">
+            <span class="dot" aria-hidden="true"></span>
+            <span>Open-source PR · In review</span>
+            <span>·</span>
+            <a href="https://github.com/eve-esa/mcp-tool-registry/pull/106" target="_blank" rel="noopener">eve-esa/mcp-tool-registry #106</a>
+          </div>
+        </section>
+
+        <hr class="rule" />
+
+        <section class="container section">
+          <article class="article">
+            <div class="article-section">
+              <h2>What it does</h2>
+              <p>
+                EVE, ESA Φ-lab's Earth Virtual Expert, is a collection of open MCP servers and agent skills that let AI agents work with Earth-observation data. Its <code>effis</code> server exposes three tools — <code>geocode_place</code>, <code>get_effis_burnt_areas</code> and <code>compute_metrics</code> — that let an agent look up a place, find EFFIS fire perimeters, and compute Sentinel-2 burn metrics for it. On their own, those tools return raw JSON: pixel counts, bounding boxes, data-quality flags. An agent calling them directly tends to either skip the quality checks or state a severity class with more confidence than the data supports.
+              </p>
+              <p>
+                This skill is the instructions layer on top: a fixed procedure for identifying the right fire, checking whether the result is provisional or final, computing dNBR-based severity classes, and reporting them with their uncertainty and sources — instead of a single confident number.
+              </p>
+            </div>
+
+            <div class="article-section">
+              <h2>How it works</h2>
+              <div class="pipeline" role="img" aria-label="Pipeline: place name to bounding box, to EFFIS fire perimeter, to Sentinel-2 burn metrics, to severity classes, to a sourced report">
+                <div class="pipeline-step">
+                  <span class="step-num">01</span>
+                  <span class="step-label">Place</span>
+                  <span class="step-sub">geocode_place → bounding box</span>
+                </div>
+                <div class="pipeline-arrow" aria-hidden="true">→</div>
+                <div class="pipeline-step">
+                  <span class="step-num">02</span>
+                  <span class="step-label">EFFIS perimeter</span>
+                  <span class="step-sub">get_effis_burnt_areas → fire id, dates, area</span>
+                </div>
+                <div class="pipeline-arrow" aria-hidden="true">→</div>
+                <div class="pipeline-step">
+                  <span class="step-num">03</span>
+                  <span class="step-label">Sentinel-2 metrics</span>
+                  <span class="step-sub">compute_metrics → dNBR / NBR / NDVI via CDSE</span>
+                </div>
+                <div class="pipeline-arrow" aria-hidden="true">→</div>
+                <div class="pipeline-step">
+                  <span class="step-num">04</span>
+                  <span class="step-label">Severity classes</span>
+                  <span class="step-sub">Low / Mod-low / Mod-high / High</span>
+                </div>
+                <div class="pipeline-arrow" aria-hidden="true">→</div>
+                <div class="pipeline-step">
+                  <span class="step-num">05</span>
+                  <span class="step-label">Report</span>
+                  <span class="step-sub">classes + uncertainty + sources</span>
+                </div>
+              </div>
+
+              <ol style="margin-top: 28px;">
+                <li>Resolve the place to a bounding box, disambiguating when several candidates span different regions or countries.</li>
+                <li>Query EFFIS for fire perimeters in that box and period, and pick the fire that matches the request — asking rather than guessing when more than one plausibly does.</li>
+                <li>Check whether the fire is young enough that the result is still provisional, and say so if it is.</li>
+                <li>Call <code>compute_metrics</code> for Sentinel-2 NBR/NDVI before and after the fire, through the Copernicus Data Space Ecosystem.</li>
+                <li>Classify every burned pixel by unscaled dNBR against the Key &amp; Benson (2006) thresholds — Low 0.10–0.27, Moderate-low 0.27–0.44, Moderate-high 0.44–0.66, High ≥0.66 — and convert pixel counts to approximate hectares using the run's actual resolution.</li>
+                <li>Sanity-check the burn-mask area against the EFFIS perimeter area before presenting the classes as this fire's severity, and report cloud cover, no-data pixels and any mismatch as part of the result.</li>
+              </ol>
+            </div>
+
+            <div class="article-section">
+              <h2>Example: Penteli, Greece</h2>
+              <p>
+                Running the skill against the Penteli fire returns a severity breakdown across the four dNBR classes, as a share of burned pixels inside the EFFIS perimeter:
+              </p>
+
+              <div class="chart-card">
+                <div class="chart-bars">
+                  <div class="chart-row">
+                    <span class="chart-label">Low</span>
+                    <span class="chart-track" title="Low severity: 26.0% of burned pixels">
+                      <span class="chart-fill" style="width: 26.0%; background: var(--sev-1);"></span>
+                    </span>
+                    <span class="chart-value">26.0%</span>
+                  </div>
+                  <div class="chart-row">
+                    <span class="chart-label">Mod-low</span>
+                    <span class="chart-track" title="Moderate-low severity: 24.4% of burned pixels">
+                      <span class="chart-fill" style="width: 24.4%; background: var(--sev-2);"></span>
+                    </span>
+                    <span class="chart-value">24.4%</span>
+                  </div>
+                  <div class="chart-row">
+                    <span class="chart-label">Mod-high</span>
+                    <span class="chart-track" title="Moderate-high severity: 33.9% of burned pixels">
+                      <span class="chart-fill" style="width: 33.9%; background: var(--sev-3);"></span>
+                    </span>
+                    <span class="chart-value">33.9%</span>
+                  </div>
+                  <div class="chart-row">
+                    <span class="chart-label">High</span>
+                    <span class="chart-track" title="High severity: 15.7% of burned pixels">
+                      <span class="chart-fill" style="width: 15.7%; background: var(--sev-4);"></span>
+                    </span>
+                    <span class="chart-value">15.7%</span>
+                  </div>
+                </div>
+                <p class="chart-caption">Share of burned pixels per dNBR severity class, inside the EFFIS burnt-area perimeter. Bar width is the class's share of the burn mask; no-data and unburned pixels are excluded, per the skill's own reporting rule.</p>
+              </div>
+            </div>
+
+            <div class="article-section">
+              <h2>Failure modes it checks for</h2>
+              <p>
+                An agent skill is as much about what it refuses to do as what it computes. Most of the skill's instructions exist to stop it from presenting a partial or ambiguous result as a confident one:
+              </p>
+
+              <div class="table-scroll">
+              <table class="fail-table">
+                <thead>
+                  <tr>
+                    <th>Failure mode</th>
+                    <th>Trigger</th>
+                    <th>What the skill does</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Ambiguous place</td>
+                    <td>Several plausible matches span different regions or countries</td>
+                    <td>Lists the candidates and asks which one is meant, instead of picking the one inside EFFIS coverage.</td>
+                  </tr>
+                  <tr>
+                    <td>No perimeter found</td>
+                    <td>The place and period return no matching fire</td>
+                    <td>Reports the exact search and suggests widening it; checks whether results were truncated before concluding the fire doesn't exist.</td>
+                  </tr>
+                  <tr>
+                    <td>Missing credentials</td>
+                    <td><code>compute_metrics</code> has no CDSE access configured</td>
+                    <td>Explains what's missing, keeps the EFFIS perimeter result it already has, and never asks for secrets in chat.</td>
+                  </tr>
+                  <tr>
+                    <td>Invalid filter</td>
+                    <td>Malformed bounding box or date, e.g. reversed dates</td>
+                    <td>Fixes the format and retries once; otherwise reports the error verbatim.</td>
+                  </tr>
+                  <tr>
+                    <td>Heavy cloud cover</td>
+                    <td>Pre- or post-fire imagery is too clouded to classify reliably</td>
+                    <td>Widens the time windows or cloud limit once, reports the change, and labels the result provisional if coverage stays poor.</td>
+                  </tr>
+                  <tr>
+                    <td>Area mismatch</td>
+                    <td>Burn-mask area diverges sharply from the EFFIS perimeter area</td>
+                    <td>Reports the classes as a diagnostic only, not as this fire's confirmed severity, and explains the likely cause.</td>
+                  </tr>
+                </tbody>
+              </table>
+              </div>
+              <p class="article-note">Sourced from the skill's own failure-handling instructions, not a separate evaluation run.</p>
+            </div>
+
+            <div class="article-section">
+              <h2>Status &amp; what's next</h2>
+              <p>
+                This is an open pull request against ESA Φ-lab's <a href="https://github.com/eve-esa/mcp-tool-registry" target="_blank" rel="noopener">EVE MCP tool registry</a>, currently in review. It has not been merged and is not yet deployed to EVE, and nothing here implies ESA endorsement of the work. If it's merged, it becomes available as a skill any agent using the registry's <code>effis</code> server can load — Claude Code, Codex, or EVE itself.
+              </p>
+            </div>
+          </article>
+        </section>
+      </main>
+
+      <hr class="rule" />
+
+      <footer class="container footer">
+        <div class="footer-left">
+          <span class="brand">Mitchell de Vries</span>
+          <span>· Alkmaar, Netherlands</span>
+        </div>
+        <div class="footer-links">
+          <a href="https://github.com/MitchelldeVrees" target="_blank" rel="noopener">GitHub</a>
+          <a href="./contact.html">Contact</a>
+          <span>Updated December 2026</span>
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>
